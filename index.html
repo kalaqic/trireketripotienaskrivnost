@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tri reke, tri poti, ena skrivnost – Črni močeril Bele krajine</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        :root {
+            --dark: #0a0a0f;
+            --dark-secondary: #121215;
+            --light: #edeef0;
+            --accent: #42f2a1;
+            --primary: #309290;
+            --river: #37adb7;
+            --gradient-1: linear-gradient(135deg, var(--river) 0%, var(--primary) 100%);
+            --gradient-2: linear-gradient(135deg, var(--accent) 0%, var(--river) 100%);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: var(--dark);
+            color: var(--light);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, var(--river) 0%, var(--primary) 50%, var(--dark-secondary) 100%);
+            padding: 2.5rem 1.5rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(66, 242, 161, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.4em;
+            margin: 0;
+            letter-spacing: 0.5px;
+            color: var(--light);
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+            font-weight: 600;
+            text-align: center;
+        }
+        h1 span {
+            display: block;
+            margin-top: 0.3em;
+            color: var(--accent);
+            font-size: 0.75em;
+            font-weight: 400;
+        }
+        .header-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        .header-nav a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05em;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            background: rgba(66, 242, 161, 0.1);
+        }
+        .header-nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .header-nav a:hover {
+            color: #90fff0;
+            background: rgba(66, 242, 161, 0.2);
+        }
+        .header-nav a:hover::before {
+            width: 80%;
+        }
+        main {
+            max-width: 900px;
+            padding: 4rem 1.5rem;
+            margin: auto;
+            line-height: 1.8;
+        }
+        section {
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        h2 {
+            color: var(--accent);
+            margin-bottom: 1.5em;
+            font-size: 1.8em;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 0.5em;
+        }
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-2);
+            border-radius: 2px;
+        }
+        .team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .team-member {
+            background: rgba(34, 50, 53, 0.4);
+            padding: 1.2rem;
+            border-radius: 12px;
+            border-left: 3px solid var(--accent);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        .team-member:hover {
+            transform: translateX(5px);
+            background: rgba(34, 50, 53, 0.6);
+        }
+        .rivers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            height: 300px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .flip-card-front {
+            background: var(--gradient-1);
+            color: var(--light);
+        }
+        .flip-card-back {
+            background: rgba(34, 50, 53, 0.8);
+            color: var(--light);
+            transform: rotateY(180deg);
+            border: 2px solid var(--accent);
+        }
+        .river-name {
+            color: var(--light);
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .flip-card-back .river-name {
+            color: var(--accent);
+            font-size: 1.3em;
+        }
+        .river-icon {
+            font-size: 3em;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+        .river-description {
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+        .story-section {
+            background: rgba(34, 50, 53, 0.3);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--accent);
+            line-height: 1.9;
+            font-size: 1.05em;
+        }
+        .info-section {
+            background: var(--gradient-1);
+            padding: 2.5rem;
+            border-radius: 16px;
+            text-align: center;
+            color: var(--light);
+            box-shadow: 0 8px 32px rgba(55, 173, 183, 0.3);
+        }
+        .info-section p {
+            margin: 0.5rem 0;
+            font-size: 1.1em;
+        }
+        .info-highlight {
+            color: var(--accent);
+            font-weight: 600;
+            display: block;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        footer {
+            background: var(--dark-secondary);
+            color: var(--light);
+            font-size: 0.95em;
+            padding: 3rem 1.5rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(66, 242, 161, 0.2);
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-text {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+        }
+        .footer-text strong {
+            color: var(--accent);
+        }
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            main {
+                padding: 2rem 1rem;
+            }
+            header {
+                padding: 2rem 1.5rem;
+            }
+            .header-nav {
+                gap: 0.8rem;
+            }
+            .header-nav a {
+                font-size: 0.95em;
+                padding: 0.4rem 0.8rem;
+            }
+            .rivers {
+                grid-template-columns: 1fr;
+            }
+            .flip-card {
+                height: 280px;
+            }
+            .team {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Tri reke, tri poti, ena skrivnost<span>Črni močeril iz Bele krajine</span></h1>
+            <nav class="header-nav">
+                <a href="#projekt">O projektu</a>
+                <a href="#reke">Tri reke</a>
+                <a href="#scenarij">Zgodba</a>
+                <a href="#ekipa">Ekipa</a>
+                <a href="#info">Obišči</a>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        <section id="projekt">
+            <h2>O projektu AquaVibe</h2>
+            <p style="font-size: 1.1em; line-height: 1.9;">
+                V skrivnostni Beli krajini živi edini znani črni močeril na svetu, ki ga najdemo le v Metliki. Z ambicioznim projektom <strong style="color: var(--accent);">Tri reke, tri poti, ena skrivnost…</strong> predstavljamo turistično doživetje, ki popelje obiskovalce ob reki Kolpi, izviru Krupe in krajinskem parku Lahinja – vse do srečanja s tem izjemnim jamskim dvoživkarjem.
+            </p>
+        </section>
+
+        <section id="reke">
+            <h2>Tri reke Bele krajine</h2>
+            <div class="rivers">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="river-icon">🌊</div>
+                            <div class="river-name">Kolpa</div>
+                            <div style="font-size: 0.9em; opacity: 0.95;">Površite za več informacij</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="river-name">Kolpa</div>
+                            <div class="river-description">
+                                Širna in zelena reka s skrivnostnim tokom, ob kateri lahko doživite aktivnosti, srečate lokalne ponudnike in odkrijete skrite kotičke narave.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="river-icon">💧</div>
+                            <div class="river-name">Krupa</div>
+                            <div style="font-size: 0.9em; opacity: 0.95;">Površite za več informacij</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="river-name">Krupa (Izvir Krupe)</div>
+                            <div class="river-description">
+                                Pristna modrozelena lepota izvira, ki očara s svojo globino in mirnostjo – odlična priložnost za občudovanje narave in kraških pojavov.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="river-icon">🌿</div>
+                            <div class="river-name">Lahinja</div>
+                            <div style="font-size: 0.9em; opacity: 0.95;">Površite za več informacij</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="river-name">Lahinja (Krajinski park Lahinja)</div>
+                            <div class="river-description">
+                                Prostran park, mirni potoki in pravljične travnike – raj za opazovanje metuljev, ptic in za izlet sredi narave.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="scenarij">
+            <h2>Zgodba črnega močerila</h2>
+            <div class="story-section">
+                <p>
+                    V notranjosti skrivnostnega kraškega podzemlja se je nekega jutra prebudil črni močeril. Mikala ga je pustolovščina in tako se je odpravil raziskovat Belo krajino: od valovite Kolpe in izvira Krupe, skozi spokojnost Lahinje, vse do prijazne domačije Zupančič. Med raziskovanjem je zbiral vtise topline, miru in lepote, obenem pa tudi spoznaval ljudi in lokalne običaje, ki skupaj ustvarjajo nepozabno doživetje.
+                </p>
+            </div>
+        </section>
+
+        <section id="info">
+            <h2>Obišči doživetje s črnim močerilom</h2>
+            <div class="info-section">
+                <p><strong>Obišči Turistično kmetijo Zupančič v Jelševniku pri Črnomlju</strong></p>
+                <p>Spoznaj črnega močerila in doživi reke, poti in skrivnosti Bele krajine!</p>
+                <span class="info-highlight">Projekt je primeren za vse (posameznike, družine, skupine) in ga lahko izkusiš skozi celo leto.</span>
+            </div>
+        </section>
+
+        <section id="ekipa">
+            <h2>Ekipa projekta</h2>
+            <div class="team">
+                <div class="team-member"><strong>Maša Blatnik</strong> — Snemanje in naloga</div>
+                <div class="team-member"><strong>Nemanja Cukut</strong> — Postavitev stojnice</div>
+                <div class="team-member"><strong>David Kalabić</strong> — Spletna stran in tiskovine</div>
+                <div class="team-member"><strong>David Matija Lavrič</strong> — Tiskovine</div>
+                <div class="team-member"><strong>Timotej Mladkovič</strong> — Logotip in tiskovine</div>
+                <div class="team-member"><strong>Teo Tkalčić</strong> — Snemanje</div>
+                <div class="team-member"><strong>Pia Zjačić Veselič</strong> — Naloga, snemanje in tiskovine</div>
+                <div class="team-member"><strong>Mentorica:</strong> Jerce Božič Kranjec</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-text">
+                <p>&copy; 2024 <strong>AquaVibe</strong> – Tri reke, tri poti, ena skrivnost &middot; Črni močeril iz Bele krajine</p>
+                <p>Projekt študentov Višje strokovne šole Novo mesto</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
